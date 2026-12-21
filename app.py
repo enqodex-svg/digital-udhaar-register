@@ -520,6 +520,13 @@ def create_app(test_config=None):
         SESSION_COOKIE_SECURE=production,
         MAX_CONTENT_LENGTH=2 * 1024 * 1024,
     )
+    if database_url.startswith("postgresql"):
+        # Neon scales to zero and drops idle connections; verify/recycle
+        # pooled connections so a stale one never 500s a request.
+        app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+            "pool_pre_ping": True, "pool_recycle": 280,
+            "pool_size": 5, "max_overflow": 5, "pool_timeout": 30,
+        }
     if test_config:
         app.config.update(test_config)
     db.init_app(app)
