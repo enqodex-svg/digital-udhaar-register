@@ -104,3 +104,8 @@ render.yaml       # Render deployment blueprint
 Procfile          # gunicorn start command
 .env.example      # environment variable template
 ```
+
+## MCP development tools
+
+MCP server configs for GitHub, Neon, Render, and Playwright are included
+(`.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`) — see [MCP.md](MCP.md).
